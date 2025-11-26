@@ -1,0 +1,27 @@
+### Upload image
+POST {{baseUrl}}/api/images
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="sample.jpg"
+Content-Type: image/png
+
+< ../src/test/resources/sample.jpg
+--WebAppBoundary--
+
+> {%
+    const location = response.headers.valueOf("location");
+    client.global.set('imageId', location.substring(location.lastIndexOf('/') + 1));
+%}
+
+### Download image
+GET {{baseUrl}}/api/images/{{imageId}}
+
+### Download image small
+GET {{baseUrl}}/api/images/{{imageId}}?size=SMALL
+
+### Download image medium
+GET {{baseUrl}}/api/images/{{imageId}}?size=MEDIUM
+
+### Download image large
+GET {{baseUrl}}/api/images/{{imageId}}?size=LARGE
